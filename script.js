@@ -101,9 +101,8 @@ function displayPeriodicData(data) {
 
         deviceMarker.setLatLng([latVal, lonVal]);
 
-        if (isInitialLoad) {
-            map.setView([latVal, lonVal], 13, { animate: true, duration: 0.5 });
-        }
+        // Selalu pusatkan peta ke titik koordinat terbaru
+        map.setView([latVal, lonVal], map.getZoom(), { animate: true, duration: 0.5 });
     } else {
         document.getElementById('latitude-value').textContent = '--';
         document.getElementById('longitude-value').textContent = '--';
