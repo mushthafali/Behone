@@ -1,0 +1,162 @@
+/* Palet Warna Classy: Monochromatic (Black/Grey) dengan aksen Deep Teal */
+:root {
+    --bg-main: #0c0c0c; /* Black solid */
+    --card-main: rgba(30, 30, 30, 0.6); /* Slightly transparent dark card */
+    --accent-color: #79becb; /* Muted Deep Teal (Main Active Color) */
+    --error-color: #cc4f4f; /* Muted Red (Shock/Error Color) */
+    --text-primary: #f0f0f0;
+    --text-muted: #aaaaaa;
+}
+
+body {
+    background-color: var(--bg-main);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* Kunci Classy Look: Glassmorphism Effect */
+.glass-card {
+    background-color: var(--card-main);
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Border tipis */
+    backdrop-filter: blur(10px); /* Efek blur/kaca */
+    border-radius: 16px; 
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+}
+
+.glass-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 40px 0 rgba(121, 190, 203, 0.1); 
+}
+
+/* Menghapus .card-fixed-height dan Menggantinya dengan h-100 */
+
+/* Tipografi */
+.display-5 {
+    letter-spacing: 5px; 
+    font-weight: 300 !important; 
+}
+
+/* Status Text */
+.status-text {
+    font-style: italic;
+    color: var(--text-muted) !important;
+}
+
+/* Door Status Colors */
+.text-accent {
+    color: var(--accent-color) !important;
+}
+
+.text-error {
+    color: var(--error-color) !important;
+}
+
+.status-open {
+    color: var(--accent-color); /* Deep Teal */
+    /* Animasi ringan untuk status aktif */
+    animation: classy-pulse 2s infinite; 
+}
+
+.status-closed {
+    color: var(--error-color); /* Muted Red */
+}
+
+/* Classy Pulse Animation (Subtle) */
+@keyframes classy-pulse {
+    0% { color: var(--accent-color); opacity: 1; }
+    50% { color: var(--accent-color); opacity: 0.7; }
+    100% { color: var(--accent-color); opacity: 1; }
+}
+
+/* --- LEAFLET MAP STYLING (RESPONSIVE) --- */
+.map-card-container {
+    position: relative; 
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+.map-container {
+    height: 500px; /* Tinggi default untuk desktop */
+    width: 100%;
+    border-radius: 16px; 
+    z-index: 1; 
+}
+
+
+
+/* MEDIA QUERY: Mengurangi tinggi map di layar kecil */
+    
+
+/* Styling untuk Overlay Koordinat (Glassy Overlay) */
+.coordinate-overlay {
+    position: absolute;
+    bottom: 0; /* Pindahkan ke bagian bawah card, lebih rapi */
+    left: 0;
+    right: 0;
+    background-color: rgba(30, 30, 30, 0.85); 
+    backdrop-filter: blur(5px);
+    border-radius: 0 0 16px 16px; /* Hanya border bawah yang melengkung */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    z-index: 1000; 
+    width: 100%;
+}
+
+.coordinate-overlay h5 {
+    color: var(--accent-color) !important;
+}
+
+/* Tombol Toggle Map untuk Mobile */
+.map-toggle-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1001; /* Harus di atas peta */
+    background-color: var(--card-main);
+    border: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Pastikan elemen peta tidak memiliki margin/padding yang aneh */
+.leaflet-container {
+    border-radius: 16px !important;
+}
+
+/* Memastikan tombol berada di bagian bawah card */
+.glass-card.d-flex.flex-column button.mt-auto {
+    margin-top: auto !important; 
+}
+
+/* Styling Modal untuk menyesuaikan tampilan glassy */
+.modal-content.glass-card {
+    background-color: var(--card-main);
+}
+
+/* Memperbaiki tinggi chart agar responsif */
+.chart-container {
+    position: relative;
+    height: 100%;
+    width: 100%;
+}
+
+/* Table Responsive untuk Modal */
+.table-responsive {
+    overflow-x: auto;
+}
+
+
+.modal-content .table.table-dark tbody tr td,
+.modal-content .table.table-dark thead tr th {
+    /* Padding sangat kecil: 0.3rem atas/bawah, 0.75rem kiri/kanan */
+    padding: 0.3rem 0.75rem !important; 
+    font-size: 0.9rem; /* Opsional: Kurangi ukuran font sedikit agar lebih kompak */
+    vertical-align: middle;
+}
+
+/* Penyesuaian khusus untuk Header agar terlihat sedikit lebih tinggi */
+.modal-content .table.table-dark thead tr th {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+    font-size: 0.95rem;
+}

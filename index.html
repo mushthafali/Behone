@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behone | Asset Monitoring Dashboard</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container-fluid py-4 dashboard-bg">
+        
+        <header class="text-center mb-5 pt-3">
+            <h1 class="display-5 fw-light text-white-50">PROJECT BEHONE</h1>
+            <h2 class="fw-bold text-light">ASSET MONITORING CONSOLE</h2>
+            <p id="status" class="lead mt-3 status-text"></p>
+        </header>
+        
+        <div class="row g-4 px-md-5">
+            
+            <div class="col-12 col-lg-3">
+                <div class="card glass-card p-4 d-flex flex-column h-100">
+                    <h5 class="card-title text-muted mb-3"><i class="fas fa-door-open text-accent me-2"></i> ACCESS POINT & CYCLE</h5>
+                    <hr class="border-secondary mt-0">
+
+                    <p class="text-uppercase text-muted fw-bold mb-1">STATUS:</p>
+                    <p id="door_status-value" class="display-4 fw-bolder status-indicator mb-4 text-accent">--</p>
+                    
+                    <h6 class="text-white-50 mt-3">TOTAL CYCLE COUNT:</h6>
+                    <p id="open_count-value" class="h3 fw-bolder text-light">--</p>
+
+                    <h5 class="card-title text-muted mt-4">LAST ACCESS POINT</h5>
+                    <hr class="border-secondary">
+                    <h6 class="text-white-50">LOCATION:</h6>
+                    <p id="door-location-value" class="h6 fw-bold text-light">--</p>
+                    <h6 class="text-white-50 mt-2">TIME:</h6>
+                    <p id="door-time-value" class="h4 fw-bolder text-accent">--</p>
+                    
+                    <button class="btn btn-sm btn-outline-light w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#doorHistoryModal">
+                        <i class="fas fa-history"></i> Lihat Riwayat Cycle
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="card glass-card map-card-container h-100 p-0">
+                    <button id="toggleMapBtn" class="btn btn-sm btn-outline-light d-lg-none map-toggle-btn">
+                        <i class="fas fa-map"></i> Toggle Map
+                    </button>
+
+                    <div id="mapid" class="map-container"></div>
+                    
+                    <div class="coordinate-overlay p-3">
+                        <h5 class="card-title text-muted mb-3"><i class="fas fa-map-marker-alt me-2"></i> CURRENT GEOLOCATION & SPEED</h5>
+                        <div class="row">
+                            <div class="col-4">
+                                <p class="mb-1 text-uppercase fw-light text-white-50">LAT</p>
+                                <h4 id="latitude-value" class="fw-bold text-light">--</h4>
+                            </div>
+                            <div class="col-4">
+                                <p class="mb-1 text-uppercase fw-light text-white-50">LON</p>
+                                <h4 id="longitude-value" class="fw-bold text-light">--</h4>
+                            </div>
+                            <div class="col-4">
+                                <p class="mb-1 text-uppercase fw-light text-white-50">VELOCITY</p>
+                                <h3 id="speed-value" class="fw-bolder text-accent">-- <small class="text-muted fs-6">km/h</small></h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+               <div class="col-12 col-lg-3">
+                    <div class="card glass-card p-4 d-flex flex-column h-100" id="shock-card">
+                         <h5 class="card-title text-muted mb-3"><i class="fas fa-bolt text-error me-2"></i> LAST SHOCK EVENT</h5>
+                         <hr class="border-secondary mt-0">
+                         
+                         <p id="shock_description-value" class="h5 fw-bold text-warning">--</p>
+                         
+                         <div class="row mt-3">
+                         <div class="col-6">
+                              <p class="mb-1 text-uppercase fw-light text-white-50">INTENSITY</p>
+                              <h3 id="shock_intensity-value" class="fw-bolder text-accent">--</h3>
+                         </div>
+                         <div class="col-6">
+                              <p class="mb-1 text-uppercase fw-light text-white-50">AXIS</p>
+                              <h3 id="shock_axis-value" class="fw-bolder text-accent">--</h3>
+                         </div>
+                         </div>
+                         
+                         <div class="mt-3">
+                         <p class="mb-1 text-uppercase fw-light text-white-50">TIMESTAMP</p>
+                         <small id="shock-time-value" class="text-white-50">--</small>
+                         </div>
+                         <div class="mt-3">
+                         <p class="mb-1 text-uppercase fw-light text-white-50">LOCATION (Long, Lat)</p>
+                         <small id="shock-location-value" class="text-white-50">--</small>
+                         </div>
+                         
+                         <button class="btn btn-sm btn-outline-light w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#shockHistoryDetailModal">
+                         <i class="fas fa-history"></i> Lihat Riwayat Shock
+                         </button>
+                    </div>
+               </div>
+        </div>
+
+        <div class="row g-4 px-md-5 mt-4">
+            
+            <div class="col-12 col-md-8">
+                <div class="card glass-card p-4 h-100">
+                    <h5 class="card-title text-muted"><i class="fas fa-chart-line me-2"></i> HISTORICAL SHOCK INTENSITY (Last 12 Events)</h5>
+                    <div class="chart-container" style="height: 350px;">
+                        <canvas id="shockHistoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card glass-card p-4 d-flex flex-column h-100">
+                    <h5 class="card-title text-muted mb-3"><i class="fas fa-microchip me-2"></i> CURRENT MPU6050 READINGS (Raw)</h5>
+                    <hr class="border-secondary mt-0">
+                    <div class="row">
+                        <div class="col-6">
+                            <p class="mb-1 text-uppercase fw-light text-white-50">ACCELERATION</p>
+                            <p class="mb-1"><small>X:</small> <span id="accelX-value" class="fw-bold text-light">--</span></p>
+                            <p class="mb-1"><small>Y:</small> <span id="accelY-value" class="fw-bold text-light">--</span></p>
+                            <p class="mb-1"><small>Z:</small> <span id="accelZ-value" class="fw-bold text-light">--</span></p>
+                        </div>
+                        <div class="col-6">
+                            <p class="mb-1 text-uppercase fw-light text-white-50">GYROSCOPE</p>
+                            <p class="mb-1"><small>X:</small> <span id="gyroX-value" class="fw-bold text-light">--</span></p>
+                            <p class="mb-1"><small>Y:</small> <span id="gyroY-value" class="fw-bold text-light">--</span></p>
+                            <p class="mb-1"><small>Z:</small> <span id="gyroZ-value" class="fw-bold text-light">--</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-auto pt-4 border-top border-secondary-subtle">
+                        <h6 class="text-white-50 mt-2">LAST PERIODIC TIMESTAMP:</h6>
+                        <p id="date-value" class="h6 fw-bold text-accent mb-0">--</p>
+                        <p id="time-value" class="h6 fw-bold text-accent">--</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="doorHistoryModal" tabindex="-1" aria-labelledby="doorHistoryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content glass-card">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-accent" id="doorHistoryModalLabel"><i class="fas fa-door-open"></i> Riwayat Cycle Count</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table table-dark table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Cycle Count</th>
+                                    <th>Latitude</th>
+                                    <th>Longitude</th>
+                                    <th>Timestamp Event</th>
+                                </tr>
+                            </thead>
+                            <tbody id="doorHistoryTableBody">
+                                <tr><td colspan="5" class="text-center text-muted">Memuat data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="shockHistoryDetailModal" tabindex="-1" aria-labelledby="shockHistoryDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content glass-card">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-error" id="shockHistoryDetailModalLabel"><i class="fas fa-bolt"></i> Riwayat Shock Events</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table table-dark table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Intensity</th>
+                                    <th>Axis</th>
+                                    <th>Description</th>
+                                    <th>Latitude</th>
+                                    <th>Longitude</th>
+                                    <th>Timestamp Event</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shockHistoryTableBody">
+                                <tr><td colspan="7" class="text-center text-muted">Memuat data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Library MQTT untuk WebSockets -->
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    <script src="script.js"></script> 
+</body>
+</html>
